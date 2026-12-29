@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-u07s5$0hfx5edj^01#8@5az9xs0b3ibcbljdz51jg=p^an0%6a'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['ecommerceshop-jjs7.onrender.com']
 
