@@ -27,4 +27,8 @@ urlpatterns = [
     path('accounts/', include('Accounts.urls', namespace='accounts')),
     path('', include('home.urls', namespace='home')),
     path('orders/', include('orders.urls', namespace='orders')),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+] 
+urlpatterns += static(
+    settings.MEDIA_URL,
+    document_root=settings.MEDIA_ROOT
+)
