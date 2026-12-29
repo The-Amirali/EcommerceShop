@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ecommerce Shop{% endblock %}
+
+{% block content %}
+{% if request.resolver_match.url_name == 'home' %}
+<section id="intro" class="position-relative mt-4">
+  <div class="container-lg">
+    <div class="hero-banner" style="background-image: url('{% static 'images/banner.jpg' %}');">
+      <div class="hero-text p-3 m-3 p-lg-5 m-lg-5">
+        <h2 class="display-3">Discover our latest products</h2>
+        <a href="#products" class="text-uppercase mt-3 d-inline-block text-hover fw-bold light-border">Shop Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="products" class="product-store py-2 my-2 py-md-5 my-md-5">
+  <div class="container-md">
+    <div class="display-header d-flex align-items-center justify-content-between">
+      <h2 class="section-title text-uppercase">Products</h2>
+      <div class="btn-right">
+        <a href="{% url 'home:home' %}" class="d-inline-block text-uppercase text-hover fw-bold">View all</a>
+      </div>
+    </div>
+
+    <div class="category-bar mt-4">
+      {% for category in categories %}
+      <div class="btn-group">
+        <a href="{{ category.get_absolute_url }}" class="btn btn-black">{{ category.name }}</a>
+        {% if category.scategory.all %}
+        <button type="button" class="btn btn-outline-gray dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+          <span class="visually-hidden">Sub categories</span>
+        </button>
+        <ul class="dropdown-menu fw-bold">
+          {% for sub in category.scategory.all %}
+          <li><a class="dropdown-item" href="{{ sub.get_absolute_url }}">{{ sub.name }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+
+    <div class="product-content padding-small">
+      {% if query %}
+      <h5 class="mb-3">Result search of "{{ query }}"</h5>
+      {% endif %}
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
+        {% for product in products %}
+        <div class="col mb-4">
+          <div class="product-card position-relative">
+            <div class="card-img">
+              <a href="{{ product.get_absolute_url }}">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image img-fluid">
+                {% else %}
+                <div class="no-image">No image</div>
+                {% endif %}
+              </a>
+              <div class="cart-concern position-absolute d-flex justify-content-center">
+                <div class="cart-button d-flex gap-2 justify-content-center align-items-center">
+                  <form method="post" action="{% url 'orders:add' product.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-light" title="Add to cart">
+                      <svg class="shopping-carriage">
+                        <use xlink:href="#shopping-carriage"></use>
+                      </svg>
+                    </button>
+                  </form>
+                  <a href="{{ product.get_absolute_url }}" class="btn btn-light" title="View details">
+                    <svg class="quick-view">
+                      <use xlink:href="#quick-view"></use>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-detail d-flex justify-content-between align-items-center mt-3">
+              <h3 class="card-title fs-6 fw-normal m-0">
+                <a href="{{ product.get_absolute_url }}" dir="auto">{{ product.name }}</a>
+              </h3>
+              <span class="card-price fw-bold">${{ product.price }}</span>
+            </div>
+            <p class="small mt-2 mb-0">{{ product.description|striptags|truncatewords:10 }}</p>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12 py-5 text-center">
+          <p class="fs-5 m-0">No products found.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+<footer id="footer" class="py-5 border-top mt-5">
+  <div class="container-lg">
+    <div class="row">
+      <div class="col-lg-4 pb-3">
+        <div class="footer-menu">
+          <h5 class="widget-title pb-2">Ecommerce Shop</h5>
+          <p class="pe-lg-5">Browse our products, add them to your cart and check out with an optional discount coupon.</p>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6 pb-3">
+        <div class="footer-menu">
+          <h5 class="widget-title pb-2">Shop</h5>
+          <ul class="menu-list list-unstyled">
+            <li class="pb-2"><a href="{% url 'home:home' %}">Home</a></li>
+            <li class="pb-2"><a href="{% url 'orders:cart' %}">Cart</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6 pb-3">
+        <div class="footer-menu">
+          <h5 class="widget-title pb-2">Account</h5>
+          <ul class="menu-list list-unstyled">
+            {% if request.user.is_authenticated %}
+            <li class="pb-2"><a href="{% url 'Accounts:logout' %}">Logout</a></li>
+            {% else %}
+            <li class="pb-2"><a href="{% url 'Accounts:login' %}">Login</a></li>
+            <li class="pb-2"><a href="{% url 'Accounts:register' %}">Register</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="row pt-3">
+      <div class="col-md-6">
+        <p>&copy; Copyright Ecommerce Shop {% now "Y" %}.</p>
+      </div>
+      <div class="col-md-6 text-lg-end">
+        <p>Free HTML by <a href="https://templatesjungle.com/" target="_blank" rel="noopener">TemplatesJungle</a><br> Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+      </div>
+    </div>
+  </div>
+</footer>

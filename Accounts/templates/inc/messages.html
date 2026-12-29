@@ -1,0 +1,10 @@
+{% if messages %}
+<div class="container-lg mt-3">
+  {% for msg in messages %}
+  <div class="alert alert-{% if msg.level_tag == 'error' %}danger{% else %}{{ msg.level_tag }}{% endif %} alert-dismissible fade show rounded-0" role="alert">
+    {{ msg }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

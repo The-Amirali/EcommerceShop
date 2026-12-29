@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | Ecommerce Shop{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container-lg">
+    <div class="auth-card">
+      <h2 class="text-center text-black fw-normal mb-4">Login</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% include 'inc/form_fields.html' %}
+        <button type="submit" class="btn btn-black btn-medium btn-full text-uppercase hvr-sweep-to-right mt-4">Login</button>
+      </form>
+      <p class="text-center mt-4 mb-0">Don't have an account? <a href="{% url 'Accounts:register' %}" class="fw-bold">Register</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

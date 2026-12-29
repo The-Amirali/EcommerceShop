@@ -1,0 +1,98 @@
+/* Project-specific additions on top of the Stylish template (style.css is left untouched). */
+
+.brand-text {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bs-black);
+  text-decoration: none;
+}
+
+/* cart counter on the header icon */
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--bs-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* category filter bar */
+.category-bar .btn-group { margin: 0 .5rem .5rem 0; }
+.category-bar .btn { border-radius: 0; }
+
+/* product cards */
+.product-card .card-img { position: relative; overflow: hidden; background: var(--bs-light); }
+.product-card .card-img img.product-image,
+.product-card .card-img .no-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-light);
+  color: var(--bs-gray);
+  font-weight: 600;
+}
+.product-card .cart-button form { margin: 0; }
+
+/* single product page */
+.product-single .product-price { font-size: 1.75rem; font-weight: 700; color: var(--bs-black); }
+.product-single .product-image-large { width: 100%; object-fit: cover; background: var(--bs-light); }
+.product-single .product-qty { max-width: 180px; }
+.product-single .product-qty input.quantity { text-align: center; border-radius: 0; height: 50px; pointer-events: auto; }
+.product-single .product-qty .btn { width: 50px; }
+
+/* cart / checkout tables */
+.cart-table th { color: var(--bs-black); font-weight: 700; text-transform: uppercase; font-size: .85rem; border-bottom-width: 2px; }
+.cart-table td { vertical-align: middle; }
+.cart-table img.cart-thumb { width: 72px; height: 72px; object-fit: cover; background: var(--bs-light); }
+.cart-table svg.close { width: 18px; height: 18px; }
+.summary-box { background: var(--bs-light); padding: 2rem; }
+
+/* forms (login / register / verify / coupon) */
+.auth-card { max-width: 480px; margin: 0 auto; }
+.auth-card .form-label { color: var(--bs-black); font-weight: 600; }
+.form-control { border-radius: 0; height: 50px; }
+ul.errorlist { list-style: none; padding: 0; margin: .25rem 0 0; color: var(--bs-primary); font-size: .875rem; }
+
+/* home page banner (replaces the template's swiper hero) */
+.hero-banner {
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 60%);
+}
+.hero-banner .hero-text { position: relative; }
+.hero-banner .hero-text h2,
+.hero-banner .hero-text a { color: #fff; }
+@media (max-width: 767px) {
+  .hero-banner { min-height: 320px; }
+  .hero-banner .hero-text h2 { font-size: 2rem; }
+}
+
+/* keep the burger button on the same row as the brand on small screens */
+@media (max-width: 991px) {
+  #header-nav > .container-lg { flex-wrap: nowrap; }
+  .brand-text { font-size: 1.25rem; }
+  .user-items { margin-left: auto; }
+}

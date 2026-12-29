@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Cart | Ecommerce Shop{% endblock %}
+
+{% block content %}
+<section class="py-4 py-md-5">
+  <div class="container-lg">
+    <div class="display-header d-flex align-items-center justify-content-between mb-4">
+      <h2 class="section-title text-uppercase">Shopping Cart</h2>
+      <div class="btn-right">
+        <a href="{% url 'home:home' %}" class="d-inline-block text-uppercase text-hover fw-bold">Continue shopping</a>
+      </div>
+    </div>
+
+    {% if cart|length %}
+    <div class="table-responsive">
+      <table class="table cart-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col" colspan="2">Product</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Unit price</th>
+            <th scope="col">Total</th>
+            <th scope="col"><span class="visually-hidden">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart %}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td style="width: 90px;">
+              {% if item.product.image %}
+              <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-thumb">
+              {% endif %}
+            </td>
+            <td><a href="{{ item.product.get_absolute_url }}" class="fw-bold">{{ item.product.name }}</a></td>
+            <td>{{ item.quantity }}</td>
+            <td>${{ item.price }}</td>
+            <td class="fw-bold text-black">${{ item.total_price }}</td>
+            <td class="text-end">
+              <a href="{% url 'orders:remove' item.product.id %}" class="border-0" aria-label="Remove {{ item.product.name }}" title="Remove">
+                <svg class="close"><use xlink:href="#close"></use></svg>
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row justify-content-end mt-4">
+      <div class="col-lg-4">
+        <div class="summary-box">
+          <div class="d-flex justify-content-between fs-5 mb-4">
+            <span class="text-black fw-bold">Total</span>
+            <span class="text-black fw-bold">${{ cart.get_total_price }}</span>
+          </div>
+          <a href="{% url 'orders:order_create' %}" class="btn btn-black btn-medium btn-full text-uppercase hvr-sweep-to-right">Continue to checkout</a>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <p class="fs-5">Your cart is empty.</p>
+      <a href="{% url 'home:home' %}" class="btn btn-black btn-medium text-uppercase hvr-sweep-to-right">Start shopping</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

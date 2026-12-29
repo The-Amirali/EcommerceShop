@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify | Ecommerce Shop{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container-lg">
+    <div class="auth-card">
+      <h2 class="text-center text-black fw-normal mb-2">Verify your phone number</h2>
+      <p class="text-center mb-4">Enter the code we sent to you.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% include 'inc/form_fields.html' %}
+        <button type="submit" class="btn btn-black btn-medium btn-full text-uppercase hvr-sweep-to-right mt-4">Verify</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
