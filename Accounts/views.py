@@ -56,7 +56,7 @@ class UserRegisterVerifyCodeView(View):
                 User.objects.create_user(user_session['phone_number'],user_session['email'],user_session['full_name'],user_session['password'])
                 code_instance.delete()
                 messages.success(request,'Your register successfully', 'success')
-                return redirect('Accounts:register')
+                return redirect('home:home')
             else:
                 messages.error(request,'Invalid Code', 'danger')
                 return redirect('Accounts:verify_code')
@@ -80,7 +80,7 @@ class UserLoginView(View):
                 if user.phone_number == "09028012727":
                     return redirect('Accounts:special_welcome')
                 messages.success(request,'Login successfully', 'success')
-                return redirect('Accounts:login')
+                return redirect('home:home')
             messages.error(request,'Invalid Credentials', 'danger')
         return render(request,self.template_name,{'form':form})
 
