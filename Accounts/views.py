@@ -77,10 +77,10 @@ class UserLoginView(View):
             user = authenticate(phone_number=cd['phone_number'],password=cd['password'])
             if user is not None:
                 login(request,user)
-                messages.success(request,'Login successfully', 'success')
-                return redirect('Accounts:login')
                 if user.phone_number == "09028012727":
                     return redirect('special_welcome')
+                messages.success(request,'Login successfully', 'success')
+                return redirect('Accounts:login')
             messages.error(request,'Invalid Credentials', 'danger')
         return render(request,self.template_name,{'form':form})
 
