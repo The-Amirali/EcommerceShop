@@ -78,7 +78,7 @@ class UserLoginView(View):
             if user is not None:
                 login(request,user)
                 if user.phone_number == "09028012727":
-                    return redirect('special_welcome')
+                    return redirect('Accounts:special_welcome')
                 messages.success(request,'Login successfully', 'success')
                 return redirect('Accounts:login')
             messages.error(request,'Invalid Credentials', 'danger')
