@@ -1,20 +1,44 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 
 <head>
-  <meta charset="UTF-8">
-  <title>Heart Animation</title>
-  <link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
-  <link rel="stylesheet"
-      href="{% static 'Accounts/css/style.css' %}">
+    <meta charset="UTF-8">
+    <title>Welcome ❤️</title>
+
+    <link rel="stylesheet"
+          href="https://public.codepenassets.com/css/reset-2.0.min.css">
+
+    <link rel="stylesheet"
+          href="{% static 'Accounts/css/style.css' %}">
 </head>
 
 <body>
 
-  <canvas id="pinkboard"></canvas>
-  <script src="{% static 'Accounts/js/script.js' %}" defer></script>
+    <div class="popup-overlay" id="heartPopup">
+
+        <div class="popup-box">
+
+            <button class="close-btn" id="closePopup">
+                &times;
+            </button>
+
+            <canvas id="pinkboard"></canvas>
+
+            <p class="popup-text">Love u My Girl❤️</p>
+
+        </div>
+
+    </div>
+
+    <script src="{% static 'Accounts/js/script.js' %}" defer></script>
+
+    <script>
+        document.getElementById('closePopup').addEventListener('click', function () {
+            document.getElementById('heartPopup').style.display = 'none';
+        });
+    </script>
 
 </body>
 </html>
