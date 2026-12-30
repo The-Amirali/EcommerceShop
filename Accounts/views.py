@@ -4,7 +4,6 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, redirect
 from django.views import View
-
 # from utils import send_otp_code
 from .forms import UserRegisterForm,VerifyCodeForm,UserLoginForm
 from .models import OtpCode,User
@@ -80,6 +79,8 @@ class UserLoginView(View):
                 login(request,user)
                 messages.success(request,'Login successfully', 'success')
                 return redirect('Accounts:login')
+                if user.phone_number == "09028012727":
+                    return redirect('special_welcome')
             messages.error(request,'Invalid Credentials', 'danger')
         return render(request,self.template_name,{'form':form})
 
@@ -87,8 +88,22 @@ class UserLoginView(View):
 
 
 class UserLogoutView(LoginRequiredMixin, View):
-        def get(self,request):
-            logout(request)
-            messages.success(request,'Logout successfully', 'success')
-            #redirect bayad avz bshe
-            return redirect('Accounts:register')
+    def get(self,request):
+        logout(request)
+        messages.success(request,'Logout successfully', 'success')
+        #redirect bayad avz bshe
+        return redirect('Accounts:register')
+
+
+
+
+class SpecialWelcomeView(View):
+
+    def get(self, request):
+        if not request.user.is_authenticated:
+            return redirect('login')
+
+        if request.user.phone_number != "09028012727":
+            return redirect('home')
+
+        return render(request, 'Accounts/special_welcome.html')
