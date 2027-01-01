@@ -33,6 +33,7 @@ ALLOWED_HOSTS = ['ecommerceshop-jjs7.onrender.com']
 # Application definition
 
 INSTALLED_APPS = [
+    'jet.dashboard',
     'jet',
     'django.contrib.admin',
     'django.contrib.auth',
