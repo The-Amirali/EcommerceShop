@@ -23,6 +23,7 @@ from django.conf.urls.static import static
 
 
 urlpatterns = [
+    path('jet/', include('jet.urls', 'jet')),  # Django JET URLS
     path('admin/', admin.site.urls),
     path('accounts/', include('Accounts.urls', namespace='accounts')),
     path('', include('home.urls', namespace='home')),
